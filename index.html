@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X & Ivy — Set Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">X</span><span>&amp; IVY</span><small>SET LIBRARY</small></div>
+  <nav><a href="#tracks">Tracks</a><a href="#sets">Sets</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">PUBLIC SET ARCHIVE</div>
+  <h1>Every track.<br><em>Every set.</em></h1>
+  <p>One place to browse the music X &amp; Ivy have played in publicly documented sets.</p>
+  <div class="stats"><div><strong id="songCount">0</strong><span>TRACKS</span></div><div><strong id="setCount">0</strong><span>SETS</span></div><div><strong id="idCount">—</strong><span>IDS / UNRELEASED</span></div></div>
+</section>
+
+<section class="toolbar" id="tracks">
+  <div class="search"><span>⌕</span><input id="search" placeholder="Search track, artist or set…" autocomplete="off"></div>
+  <div class="filters"><button class="filter active" data-filter="all">All tracks</button><button class="filter" data-filter="xivy">X &amp; Ivy</button><button class="filter" data-filter="other">Other artists</button></div>
+</section>
+
+<section class="content">
+  <div class="section-head"><div><span class="eyebrow">TRACKS</span><h2 id="resultsTitle">Library</h2></div><span class="mono" id="resultCount"></span></div>
+  <div id="trackList" class="track-list"></div>
+</section>
+
+<section class="sets" id="sets">
+  <div class="section-head"><div><span class="eyebrow">PUBLIC SETS</span><h2>Sets</h2></div></div>
+  <div id="setList" class="set-grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div><span class="eyebrow">ARCHIVE NOTES</span><h2>Built for the deep cuts.</h2></div>
+  <div><p>This is a static, source-aware catalogue. Track metadata is separated from audio so the library can be expanded without changing the interface.</p>
+  <p>Preview buttons use Apple's public music search to locate an official short preview where one exists. No audio files are bundled with this site.</p>
+  <p class="muted">For a truly exhaustive archive, add every verified public set to <code>data.js</code> (or connect a database) and map each track to its source set(s).</p></div>
+</section>
+</main>
+
+<div class="player" id="player">
+  <button id="playPause" class="play">▶</button>
+  <div class="now"><div id="nowTitle">Select a track</div><small id="nowArtist">Official preview</small></div>
+  <div class="wave"><div id="progress"></div></div>
+  <span id="time" class="mono">0:00</span>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
